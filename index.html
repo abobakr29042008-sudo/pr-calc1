@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore the quadratic study-time performance model interactively." />
+  <title>StudyCalc — Student Performance Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar shell">
+    <div class="brand"><span class="brand-mark">SC<span>//</span></span><span>StudyCalc</span></div>
+    <div class="topbar-note"><span class="status-dot"></span> CALCULUS LAB <span class="topbar-sep">/</span> LEVEL ONE</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">STUDENT STUDY-TIME PERFORMANCE ANALYZER <span>01</span></div>
+      <div class="hero-grid">
+        <div>
+          <h1>See how study time<br><em>shapes the curve.</em></h1>
+          <p class="lede">Explore a quadratic model, find its turning point, and translate the math into a clear decision.</p>
+        </div>
+        <div class="formula-stamp"><span>MODEL / F(x)</span><strong>y = −2x² + 16x + 35</strong><small>Simulated educational data · not a guarantee</small></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="control-column">
+        <div class="panel input-panel">
+          <div class="panel-kicker">01 / INPUT PANEL</div>
+          <h2>Choose your<br><span>study time.</span></h2>
+          <label for="studyTime">Study time <span>(hours)</span></label>
+          <div class="input-wrap"><input id="studyTime" type="number" min="0" max="10" step="0.5" value="4" inputmode="decimal" /><span>hrs</span></div>
+          <input id="studySlider" class="range" type="range" min="0" max="10" step="0.5" value="4" aria-label="Study time slider" />
+          <div class="range-labels"><span>0h</span><span>10h</span></div>
+          <button id="calculateBtn" class="primary-btn">Run the model <span>↗</span></button>
+          <p id="validation" class="validation" role="alert"></p>
+        </div>
+        <div class="panel model-panel">
+          <div class="panel-kicker">02 / MODEL PANEL</div>
+          <div class="equation"><span>FUNCTION</span><strong>y(x) = −2x² + 16x + 35</strong></div>
+          <div class="equation"><span>DERIVATIVE</span><strong>y′(x) = −4x + 16</strong></div>
+          <div class="equation critical"><span>CRITICAL POINT</span><strong>x = 4 hours</strong><small>maximum modeled result: 67</small></div>
+        </div>
+      </aside>
+
+      <div class="analysis-column">
+        <div class="results-head"><div><div class="panel-kicker">03 / RESULT CARDS</div><h2>Your model snapshot</h2></div><div class="updated"><span class="status-dot"></span> LIVE OUTPUT</div></div>
+        <div class="result-grid">
+          <article class="result-card lime-card"><span class="result-label">STUDY TIME</span><strong id="timeResult">4.0</strong><span class="unit">hours</span></article>
+          <article class="result-card"><span class="result-label">MODELED PERFORMANCE</span><strong id="performanceResult">67.0</strong><span class="unit">score units</span></article>
+          <article class="result-card"><span class="result-label">RATE OF CHANGE</span><strong id="rateResult">0.0</strong><span class="unit">score units / hour</span></article>
+          <article class="result-card comparison-card"><span class="result-label">FROM THE MAXIMUM</span><strong id="differenceResult">0.0</strong><span class="unit">points below peak</span><div class="mini-bar"><i id="comparisonBar"></i></div></article>
+        </div>
+        <div class="decision panel"><div class="decision-icon">✦</div><div><div class="panel-kicker">04 / DECISION MESSAGE</div><h3 id="decisionTitle">You’re at the modeled sweet spot.</h3><p id="decisionText">At 4 hours, the derivative is zero: the curve reaches its maximum modeled performance. More time in this model would begin to reduce the result.</p></div></div>
+      </div>
+    </section>
+
+    <section class="visualization panel">
+      <div class="visual-head"><div><div class="panel-kicker">05 / VISUALIZATION</div><h2>Performance curve</h2></div><div class="legend"><span><i class="legend-line"></i> Model curve</span><span><i class="legend-dot selected"></i> Your time</span><span><i class="legend-dot critical-dot"></i> Critical point</span></div></div>
+      <div class="chart-wrap"><svg id="chart" viewBox="0 0 900 360" role="img" aria-label="Quadratic performance curve chart"></svg></div>
+      <div class="chart-footer"><span>Study time (hours)</span><span class="chart-note">The curve is highest at x = 4. Keep the result in context: it is a simulated model.</span></div>
+    </section>
+
+    <footer><span>STUDYCALC / AI MINI-PROJECT</span><span>PURE CLIENT-SIDE ANALYSIS <b>•</b> EDUCATIONAL USE</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
